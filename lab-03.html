@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №3 — Текст, списки, посилання, зображення та мультимедіа." name="description"/>
+<title>ЛР №3 — Текст, списки, посилання, зображення та мультимедіа | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №3</h1><p class="lab-subtitle">Текст, списки, посилання, зображення та мультимедіа</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-02.html">Попередня</a><a href="lab-04.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Навчитися подавати інформацію на вебсторінці за допомогою текстових елементів, списків, гіперпосилань, зображень і мультимедійних ресурсів.</p><div class="lab-video"><h3>Мультимедійний матеріал</h3><video controls="controls" playsinline="playsinline" preload="metadata"><source src="../media/ВС.mp4" type="video/mp4"/>Ваш браузер не підтримує відтворення відео.</video></div></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>HTML5; Visual Studio Code; веббраузер; графічні файли портфоліо; відеофайл ВС.mp4.</p><h3>Короткі теоретичні відомості</h3><p>Текстові блоки формують зміст сторінки; ul/li призначені для маркованих переліків; a створює гіперпосилання; img додає зображення з альтернативним описом; video та source забезпечують відтворення локального відео.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Додано текстовий опис авторки та навчального напряму.</li><li>Сформовано список програм і професійних навичок.</li><li>Додано внутрішні переходи до розділів сторінки.</li><li>Розміщено фотографії робіт із атрибутами alt, width і height.</li><li>Додано відеоблок з елементом video та джерелом media/ВС.mp4.</li></ol></section>
+<section class="lab-card"><h2>Моя виконана робота</h2><figure class="evidence"><img src="../assets/lab-evidence/lab-03.png" alt="Секція навчальних проєктів"><figcaption>Приклад подання проєктів у вигляді карток із графічними матеріалами та короткими описами.</figcaption></figure><p>У портфоліо я використала текстові блоки для опису себе й робіт, списки для подання навичок, внутрішні посилання для навігації та зображення для демонстрації проєктів. Для мультимедійної частини додано реальний відеофайл media/ВС.mp4 з елементом video і керуванням відтворенням.</p><div class="source-actions"><a class="action" href="../source/lab-03/index.html">Відкрити вихідний файл</a> <a class="action secondary" href="../source/lab-03/style.css">Відкрити CSS</a></div></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>&lt;a href="#about"&gt;Про мене&lt;/a&gt;
+&lt;a href="#skills"&gt;Навички&lt;/a&gt;
+&lt;a href="#labs"&gt;Лабораторні роботи&lt;/a&gt;
+&lt;a href="#contacts"&gt;Контакти&lt;/a&gt;
+&lt;a class="button" href="#labs"&gt;
+                    Мої роботи ↓
+                &lt;/a&gt;
+
+&lt;img src="images/1.jfif"
+                     alt="Портрет Олександри Ємець"
+                     width="500"
+                     height="650"&gt;
+&lt;img src="images/3.jpg"
+                             alt="Приклад навчальної роботи з вебдизайну"
+                             width="300"
+                             height="200"&gt;
+&lt;img src="images/2.jpg"
+                             alt="Приклад дизайну креативного паковання"
+                             width="200"
+                             height="200"&gt;
+&lt;img src="images/4.png"
+                             alt="Приклад навчальної роботи з брендингу"
+                             width="200"
+                             height="200"&gt;
+
+&lt;video controls width="600"&gt;
+
+                    &lt;source src="media/ВС.mp4"
+                            type="video/mp4"&gt;
+
+                    Ваш браузер не підтримує відтворення відео.
+
+                &lt;/video&gt;</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-03</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>У портфоліо наявні текстові блоки, списки навичок, внутрішні посилання, ілюстрації та відеоматеріал.</p><h3>Висновок</h3><p>Під час роботи я використала основні HTML-елементи для подання різних типів контенту. Зображення доповнюють опис проєктів, списки структурують навички, а мультимедійний блок розширює можливості представлення портфоліо.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

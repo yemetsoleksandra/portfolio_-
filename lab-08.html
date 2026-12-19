@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №8 — Адаптивна верстка вебпортфоліо." name="description"/>
+<title>ЛР №8 — Адаптивна верстка вебпортфоліо | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №8</h1><p class="lab-subtitle">Адаптивна верстка вебпортфоліо</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-07.html">Попередня</a><a href="lab-09.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Навчитися адаптувати структуру вебсторінки до різних розмірів екранів і забезпечити коректне відображення тексту, зображень та мультимедіа.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Visual Studio Code; HTML; CSS; веббраузер із режимом емуляції мобільних пристроїв.</p><h3>Короткі теоретичні відомості</h3><p>Адаптивна верстка використовує гнучкі контейнери, відносні одиниці, max-width, медіазапити та адаптивні зображення. Mobile First передбачає початкове проєктування для вузького екрана з подальшим розширенням компонування.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Перевірено ширину основного контейнера та поведінку зображень.</li><li>Використано гнучкі сітки для карток робіт.</li><li>Додано медіазапити для зміни колонок і відступів на вузьких екранах.</li><li>Перевірено сторінку фотоальбому та відеоблок.</li><li>Переглянуто сторінку на різній ширині вікна браузера.</li></ol></section>
+<section class="lab-card"><h2>Моя виконана робота</h2><figure class="evidence"><img src="../assets/lab-evidence/lab-08.png" alt="Перевірка адаптивного відображення"><figcaption>Перевірка сторінки у браузері та інструментах розробника на вузькому екрані.</figcaption></figure><p>У версії портфоліо з фотоальбомом я налаштувала гнучкі сітки, масштабування зображень і медіазапити для різної ширини екрана. До проєкту входить окрема сторінка album.html з повними розворотами фотоальбому, які можна переглядати послідовно.</p><div class="source-actions"><a class="action" href="../source/lab-08/index.html">Відкрити вихідний файл</a> <a class="action secondary" href="../source/lab-08/css/style.css">Відкрити CSS</a></div></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>img, video, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-08</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Основні секції портфоліо, картки робіт, зображення й фотоальбом мають адаптивні правила для вузьких і широких екранів.</p><h3>Висновок</h3><p>У ході роботи я вдосконалила адаптивну структуру портфоліо та перевірила, як компонування змінюється при зменшенні ширини екрана. Це забезпечує зручніше користування сайтом на різних пристроях.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

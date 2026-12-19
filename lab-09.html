@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №9 — Дослідження форматів електронних видань та структури EPUB." name="description"/>
+<title>ЛР №9 — Дослідження форматів електронних видань та структури EPUB | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №9</h1><p class="lab-subtitle">Дослідження форматів електронних видань та структури EPUB</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-08.html">Попередня</a><a href="lab-10.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Дослідити відмінності PDF, HTML та EPUB і на практиці проаналізувати внутрішню структуру EPUB-публікації.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Персональний комп’ютер; редактор коду; веббраузер; ZIP-архіватор; програма для читання EPUB.</p><h3>Короткі теоретичні відомості</h3><p>PDF зберігає фіксоване сторінкове компонування; HTML використовується для вебпублікацій; EPUB є контейнером електронного видання, що містить mimetype, META-INF/container.xml, package document, manifest, spine, nav.xhtml, XHTML, CSS і графічні ресурси.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Порівняно подання подібного контенту у PDF, HTML та EPUB.</li><li>На матеріалах власного фотоальбому підготовлено файли трьох форматів.</li><li>Проаналізовано службові файли EPUB та їх призначення.</li><li>Підготовлено структуру EPUB і картку для представлення результату в портфоліо.</li></ol></section>
+<section class="lab-card" id="epub"><h2>Моя виконана робота</h2><p>У звіті ЛР9 я розглянула призначення PDF, HTML та EPUB, побудувала схему EPUB-контейнера й описала ролі mimetype, container.xml, package.opf, nav.xhtml, XHTML і CSS. У комплекті є демонстраційний EPUB «Моє творче портфоліо», а також додаткові матеріали для порівняння PDF, HTML та EPUB на прикладі фотоальбому.</p><div class="source-actions"><a class="action" href="../source/lab-09/index.html">Відкрити вихідний файл</a></div><p class="extra-links"> ·  ·  ·  ·  ·  · <a class="file-link" href="../publications/fotoalbomy_i_verstka.pdf">PDF-фотоальбом</a> · <a class="file-link" href="../publications/fotoalbomy_i_verstka.html">HTML-фотоальбом</a> · <a class="file-link" href="../publications/fotoalbomy_i_verstka.epub">EPUB-фотоальбом</a> ·  · </p><figure class="evidence"><img alt="Перша сторінка PDF-версії фотоальбому для порівняння форматів" src="../images/lab09-pdf-preview.png"/><figcaption>Фактичний матеріал із наданого портфоліо або звіту.</figcaption></figure><div class="format-gallery"><figure><img alt="Ілюстрація формату PDF" src="../images/pdf.png"/><figcaption>PDF</figcaption></figure><figure><img alt="Ілюстрація формату HTML" src="../images/html.png"/><figcaption>HTML</figcaption></figure><figure><img alt="Ілюстрація формату EPUB" src="../images/epub.png"/><figcaption>EPUB</figcaption></figure></div></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>Моє_творче_портфоліо.epub
+├── mimetype
+├── META-INF/
+│   └── container.xml
+└── EPUB/
+    ├── package.opf
+    ├── nav.xhtml
+    ├── text/
+    │   ├── chapter1.xhtml
+    │   ├── chapter2.xhtml
+    │   └── chapter3.xhtml
+    └── styles/
+        └── style.css</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-09</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Підготовлено порівняльні матеріали у трьох форматах і розглянуто призначення mimetype, container.xml, package.opf, nav.xhtml, XHTML та CSS.</p><h3>Висновок</h3><p>Під час роботи я порівняла PDF, HTML та EPUB і дослідила будову EPUB-контейнера. З’ясувала, що PDF зручний для збереження фіксованого макета, HTML — для вебпублікації, а EPUB — для адаптивного читання електронних видань.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

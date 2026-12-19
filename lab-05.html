@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №5 — Блокова модель CSS та позиціонування." name="description"/>
+<title>ЛР №5 — Блокова модель CSS та позиціонування | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №5</h1><p class="lab-subtitle">Блокова модель CSS та позиціонування</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-04.html">Попередня</a><a href="lab-06.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Засвоїти блокову модель CSS, керування розмірами, внутрішніми й зовнішніми відступами, рамками та базовими механізмами позиціонування.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Visual Studio Code; HTML; CSS; веббраузер.</p><h3>Короткі теоретичні відомості</h3><p>Блокова модель складається з content, padding, border і margin. Властивість box-sizing:border-box спрощує розрахунок габаритів. Позиціонування static, relative, absolute та overflow визначають поведінку елементів у макеті.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Для основних блоків задано ширину, padding, border і margin.</li><li>Використано box-sizing:border-box для передбачуваних розмірів.</li><li>Створено демонстраційні блоки для порівняння звичайного потоку та позиціонування.</li><li>Застосовано relative й absolute для розміщення підпису всередині демонстраційної області.</li><li>Перевірено поведінку overflow у контейнері з обмеженою висотою.</li></ol></section>
+<section class="lab-card"><h2>Моя виконана робота</h2><figure class="evidence"><img src="../assets/lab-evidence/lab-05.png" alt="Компонування секцій і форма"><figcaption>Приклад компонування інформаційних блоків і форми зворотного зв’язку.</figcaption></figure><p>У CSS портфоліо я налаштувала розміри контейнерів і карток, внутрішні та зовнішні відступи, рамки й box-sizing. Для демонстрації позиціонування використала relative та absolute, а також створила блок із обмеженою висотою для перевірки overflow.</p><div class="source-actions"><a class="action" href="../source/lab-05/index.html">Відкрити вихідний файл</a> <a class="action secondary" href="../source/lab-05/css/style.css">Відкрити CSS</a></div></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>.container {
+    width: min(100% - 2rem, 1100px);
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+.card {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: .75rem;
+    margin: 1rem 0;
+    background: var(--surface);
+}
+
+.position-demo {
+    padding: 25px;
+}
+
+.demo-card {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: .75rem;
+    margin: 1rem 0;
+    background: var(--surface);
+    min-width: 0;
+}
+
+.absolute-area {
+    position: relative;
+    min-height: 150px;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    background: var(--green-surface);
+    overflow: hidden;
+}
+
+.absolute-label {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+}</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-05</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>На сторінці реалізовано блоки з відступами й рамками, приклади позиціонування та окрему демонстрацію прокручування вмісту.</p><h3>Висновок</h3><p>Під час виконання роботи я дослідила взаємодію content, padding, border і margin, а також навчилася застосовувати позиціонування для окремих елементів. Це допомогло краще розуміти побудову складніших макетів.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

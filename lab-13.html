@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №13 — Валідація, тестування та оптимізація електронного видання." name="description"/>
+<title>ЛР №13 — Валідація, тестування та оптимізація електронного видання | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+<style>
+.lab12-audit-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0;border:1px solid #dcd6cc;border-radius:12px;background:#fff;overscroll-behavior-inline:contain}
+.lab12-audit-table{width:100%;min-width:760px;border-collapse:collapse;color:#1c1b1a;font-size:.92rem;line-height:1.55}
+.lab12-audit-table caption{padding:12px;text-align:left;font-weight:700;color:#1f3a3d;background:#f2efe9}
+.lab12-audit-table th,.lab12-audit-table td{padding:12px 14px;border:1px solid #dcd6cc;text-align:left;vertical-align:top}
+.lab12-audit-table thead th{background:#1f3a3d;color:#fff}
+.lab12-audit-table tbody th{background:#f2efe9;color:#1f3a3d;font-weight:700}
+.lab12-audit-table tbody tr:nth-child(even) td{background:#faf8f5}
+.lab12-audit-scroll:focus-visible{outline:3px solid #9e2a2b;outline-offset:3px}
+@media(prefers-contrast:more){.lab12-audit-table th,.lab12-audit-table td{border-width:2px}}
+</style></head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №13</h1><p class="lab-subtitle">Валідація, тестування та оптимізація електронного видання</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-12.html">Попередня</a><a href="lab-14.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Провести технічний контроль якості вебпортфоліо та EPUB, перевірити структуру й відображення, виправити виявлені помилки та оптимізувати ресурси.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>W3C Nu HTML Checker; W3C CSS Validation Service; EPUBCheck 5.3.0; Calibre; Thorium Reader; Google Chrome DevTools; Lighthouse; Visual Studio Code.</p><h3>Короткі теоретичні відомості</h3><p>Валідація перевіряє синтаксичну коректність документів; тестування — фактичне відображення й навігацію; оптимізація зменшує зайве навантаження та покращує швидкість і стабільність. Автоматизовані оцінки залежать від умов тестування.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Перевірено ключові HTML-сторінки за допомогою W3C Nu HTML Checker та виправлено зафіксовані помилки.</li><li>Перевірено CSS і скорочено кількість попереджень основної таблиці стилів з п’яти до трьох.</li><li>Запущено EPUBCheck для електронних видань; у матеріалах описано повторну перевірку версією 5.3.0 після повідомлень у 5.4.0.</li><li>Складено протокол errors/warnings і зафіксовано виправлення, які вплинули на результат.</li><li>Перевірено manifest, spine, навігацію, внутрішні посилання та наявність потрібних ресурсів.</li><li>Переглянуто Reflowable і Fixed Layout у Calibre та Thorium Reader.</li><li>Перевірено зміну розміру шрифту й поведінку сторінок під час перекомпонування та масштабування.</li><li>Оптимізовано графічні ресурси й завантаження шрифтів; розмірні атрибути зображень використано для зменшення CLS.</li><li>Виконано Lighthouse-аудит Desktop і Mobile, а також перевірку Console та Network.</li><li>Оформлено протокол контролю якості з порівнянням результатів до та після змін.</li></ol></section>
+<section class="lab-card" id="lab13-validation"><h2>Моя виконана робота</h2><p>У протоколі ЛР13 зафіксовано виправлення 13 помилок HTML, зменшення кількості попереджень основної таблиці стилів із п’яти до трьох, перевірку структури EPUB, сумісності в Calibre та Thorium Reader, а також перевірки Console і Network. Lighthouse: Performance Desktop — 100/100, Mobile — 85/100, Accessibility — 100/100, SEO — 100/100, Best Practices — 96/100. У цій збірці я додатково перевірила локальні посилання та повторно запустила EPUBCheck 5.3.0 для п’яти EPUB-файлів.</p><p class="audit-note">Обмеження, зафіксовані у вихідному протоколі: після додавання нового розділу index.html потребує повторної HTML-валідації; у style.css залишилися три попередження; фінальні значення LCP і TBT не записані. Ці показники не замінюються припущеннями.</p><div class="source-actions"><a class="action" href="../source/lab-13/index.html">Відкрити вихідний файл</a> <a class="action secondary" href="../css/style.css">Відкрити CSS</a></div><p class="extra-links"><a class="file-link" href="../index.html#validation">Переглянути протокол якості на сайті</a> · <a class="file-link" href="../publications/oleksandra-yemets-portfolio-reflowable.epub">Reflowable EPUB</a> · <a class="file-link" href="../publications/oleksandra-yemets-portfolio-fixed.epub">Fixed EPUB</a> · <a class="file-link" href="../publications/fotoalbomy_i_verstka.epub">EPUB-фотоальбом</a> · </p><h3>Протокол технічного контролю</h3>
+<p>Таблиця відтворює зафіксовані у протоколі результати. Для сторінки index.html зазначено потребу повторної валідації після додавання нового розділу; невідомі або незафіксовані значення не домислюються.</p>
+<div aria-label="Прокручувана таблиця протоколу технічного контролю ЛР13" class="lab12-audit-scroll" role="region" tabindex="0">
+<table class="lab12-audit-table">
+<caption>Порівняння результатів до та після технічного контролю</caption>
+<thead><tr><th scope="col">Критерій</th><th scope="col">До перевірки</th><th scope="col">Виконана дія</th><th scope="col">Після перевірки</th></tr></thead>
+<tbody>
+<tr><th scope="row">index.html</th><td>0 помилок</td><td>Оптимізовано завантаження зображень і шрифтів; додано розділ технічного контролю</td><td>Потрібна підсумкова HTML-валідація оновленого файла</td></tr>
+<tr><th scope="row">album.html</th><td>9 помилок</td><td>Закодовано пробіли в шляхах до зображень; видалено зайвий символ</td><td>0 помилок</td></tr>
+<tr><th scope="row">epub.html</th><td>3 помилки</td><td>Закрито елемент pre; виправлено ієрархію заголовків</td><td>0 помилок</td></tr>
+<tr><th scope="row">epub2.html</th><td>1 помилка</td><td>Виправлено ієрархію заголовків</td><td>0 помилок</td></tr>
+<tr><th scope="row">style.css</th><td>0 помилок, 5 попереджень</td><td>Вилучено нестандартну властивість і замінено застаріле значення</td><td>0 помилок, 3 попередження</td></tr>
+<tr><th scope="row">Вбудовані CSS і book.css</th><td>Потребували перевірки</td><td>Валідовано вбудовані стилі та таблиці стилів обох EPUB</td><td>Помилок не виявлено під час попередньої перевірки</td></tr>
+<tr><th scope="row">EPUBCheck</th><td>2 повідомлення RSC-005 у версії 5.4.0 для Reflowable</td><td>Повторно перевірено обидва видання версією 5.3.0 зі збереженням ARIA</td><td>Перевірку пройдено за результатами, зафіксованими користувачем</td></tr>
+<tr><th scope="row">Структура EPUB</th><td>Потребувала перевірки</td><td>Перевірено manifest, spine, nav, внутрішні посилання та ресурси</td><td>Перевірено</td></tr>
+<tr><th scope="row">Сумісність EPUB</th><td>Потребувала тестування</td><td>Видання переглянуто в Calibre та Thorium Reader</td><td>Протестовано</td></tr>
+<tr><th scope="row">Reflowable і Fixed Layout</th><td>Потребували перевірки</td><td>Перевірено зміну розміру шрифту та масштабування сторінок</td><td>Перевірено</td></tr>
+<tr><th scope="row">Графічні ресурси</th><td>Великі розміри файлів</td><td>Зменшено розміри та стиснено JPEG; проконтрольовано якість</td><td>Оптимізовано; загальний обсяг не зафіксовано в протоколі</td></tr>
+<tr><th scope="row">Performance Desktop</th><td>97 балів</td><td>Оптимізація та повторний аудит Lighthouse</td><td>100/100</td></tr>
+<tr><th scope="row">Performance Mobile</th><td>66 балів</td><td>Оптимізація та повторний аудит Lighthouse</td><td>85/100</td></tr>
+<tr><th scope="row">Accessibility</th><td>У протоколі наведено 100/100</td><td>Повторний аудит Lighthouse</td><td>100/100</td></tr>
+<tr><th scope="row">SEO</th><td>У протоколі не деталізовано</td><td>Аудит Lighthouse</td><td>100/100</td></tr>
+<tr><th scope="row">Best Practices</th><td>У протоколі не деталізовано</td><td>Аудит Lighthouse</td><td>96/100</td></tr>
+<tr><th scope="row">Console і Network</th><td>Потребували перевірки</td><td>Перевірено повідомлення консолі та мережеві запити</td><td>Перевірено</td></tr>
+</tbody></table></div></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>&lt;section class="card quality-section" id="validation" aria-labelledby="validation-heading"&gt;
+            &lt;h2 id="validation-heading"&gt;Валідація, тестування та оптимізація&lt;/h2&gt;
+            &lt;p&gt;У межах лабораторної роботи №13 проведено комплексний технічний контроль персонального вебпортфоліо та електронних видань EPUB. Виправлено виявлені помилки, оптимізовано графічні ресурси та перевірено продуктивність, доступність і стабільність відображення.&lt;/p&gt;
+            &lt;h3&gt;Основні результати технічного контролю&lt;/h3&gt;
+            &lt;div class="quality-grid"&gt;
+                &lt;div class="quality-item"&gt;&lt;strong&gt;13&lt;/strong&gt;&lt;p&gt;Виправлено помилок HTML&lt;/p&gt;&lt;/div&gt;
+                &lt;div class="quality-item"&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;p&gt;Усунено попереджень CSS&lt;/p&gt;&lt;/div&gt;
+                &lt;div class="quality-item"&gt;&lt;strong&gt;100/100&lt;/strong&gt;&lt;p&gt;Performance Desktop&lt;/p&gt;&lt;/div&gt;
+                &lt;div class="quality-item"&gt;&lt;strong&gt;85/100&lt;/strong&gt;&lt;p&gt;Performance Mobile&lt;/p&gt;&lt;/div&gt;
+                &lt;div class="quality-item"&gt;&lt;strong&gt;100/100&lt;/strong&gt;&lt;p&gt;Accessibility&lt;/p&gt;&lt;/div&gt;
+                &lt;div class="quality-item"&gt;&lt;strong&gt;0&lt;/strong&gt;&lt;p&gt;CLS (попередній мобільний аудит)&lt;/p&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;h3&gt;Інструменти технічного контролю&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;W3C Nu HTML Checker та W3C CSS Validation Service.&lt;/li&gt;
+                &lt;li&gt;EPUBCheck 5.4.0 та 5.3.0.&lt;/li&gt;
+                &lt;li&gt;Calibre E-book Viewer і Thorium Reader.&lt;/li&gt;
+                &lt;li&gt;Google Chrome DevTools і Lighthouse.&lt;/li&gt;
+                &lt;li&gt;Adobe Photoshop, Visual Studio Code та PowerShell.&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;h3&gt;Протокол контролю якості&lt;/h3&gt;
+            &lt;p&gt;На вузькому екрані таблиці можна прокручувати горизонтально, зокрема за допомогою клавіатури після переходу клавішею Tab.&lt;/p&gt;
+            &lt;div class="quality-table-wrap" role="region" aria-label="Протокол контролю якості" tabindex="0"&gt;
+                &lt;table class="quality-table"&gt;
+                    &lt;caption&gt;Порівняння результатів до та після технічного контролю&lt;/caption&gt;
+                    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Критерій&lt;/th&gt;&lt;th scope="col"&gt;До&lt;/th&gt;&lt;th scope="col"&gt;Виправлення&lt;/th&gt;&lt;th scope="col"&gt;Після&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                    &lt;tbody&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;index.html&lt;/th&gt;&lt;td&gt;0 помилок&lt;/td&gt;&lt;td&gt;Оптимізація завантаження зображень і шрифтів; додавання розділу технічного контролю&lt;/td&gt;&lt;td&gt;Підсумкова валідація нового файла ще потрібна&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;album.html&lt;/th&gt;&lt;td&gt;9 помилок&lt;/td&gt;&lt;td&gt;Кодування пробілів у шляхах до зображень; видалення зайвого символу&lt;/td&gt;&lt;td&gt;0 помилок&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;epub.html&lt;/th&gt;&lt;td&gt;3 помилки&lt;/td&gt;&lt;td&gt;Закриття pre; виправлення ієрархії заголовків&lt;/td&gt;&lt;td&gt;0 помилок&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;epub2.html&lt;/th&gt;&lt;td&gt;1 помилка&lt;/td&gt;&lt;td&gt;Виправлення ієрархії заголовків&lt;/td&gt;&lt;td&gt;0 помилок&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;style.css&lt;/th&gt;&lt;td&gt;0 помилок, 5 попереджень&lt;/td&gt;&lt;td&gt;Вилучення нестандартної властивості та заміна застарілого значення&lt;/td&gt;&lt;td&gt;0 помилок, 3 попередження&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;Вбудовані CSS і book.css&lt;/th&gt;&lt;td&gt;Перевірка необхідна&lt;/td&gt;&lt;td&gt;Валідація вбудованих стилів та таблиць стилів обох EPUB&lt;/td&gt;&lt;td&gt;Помилок не виявлено під час попередньої перевірки&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;EPUBCheck&lt;/th&gt;&lt;td&gt;2 повідомлення RSC-005 у версії 5.4.0 для Reflowable&lt;/td&gt;&lt;td&gt;Повторна перевірка обох видань версією 5.3.0 зі збереженням ARIA&lt;/td&gt;&lt;td&gt;Перевірку пройдено за результатами користувача&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;Структура EPUB&lt;/th&gt;&lt;td&gt;Потребувала перевірки&lt;/td&gt;&lt;td&gt;Контроль manifest, spine, nav, внутрішніх посилань та ресурсів&lt;/td&gt;&lt;td&gt;Перевірено&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;Сумісність EPUB&lt;/th&gt;&lt;td&gt;Потребувала тестування&lt;/td&gt;&lt;td&gt;Перегляд у Calibre та Thorium Reader&lt;/td&gt;&lt;td&gt;Протестовано&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;Reflow та Fixed Layout&lt;/th&gt;&lt;td&gt;Потребували перевірки&lt;/td&gt;&lt;td&gt;Зміна розміру шрифту та масштабування сторінок&lt;/td&gt;&lt;td&gt;Перевірено&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;Графічні ресурси&lt;/th&gt;&lt;td&gt;Великі розміри файлів&lt;/td&gt;&lt;td&gt;Зменшення розмірів і стиснення JPEG; контроль якості&lt;/td&gt;&lt;td&gt;Оптимізовано; загальний обсяг не зафіксовано в протоколі&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;Performance Desktop&lt;/th&gt;&lt;td&gt;97 балів&lt;/td&gt;&lt;td&gt;Оптимізація та повторний аудит&lt;/td&gt;&lt;td&gt;100 балів&lt;/td&gt;&lt;/tr&gt;
+                        &lt;tr&gt;&lt;th scope="row"&gt;Performance Mobile&lt;/th&gt;&lt;td&gt;66 балів&lt;/td&gt;&lt;td&gt;Оптимізація зо</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-13</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Технічний протокол і фінальні файли Reflowable та Fixed EPUB інтегровані в портфоліо. У цій збірці додатково перевірено локальні посилання та всі п’ять EPUB-файлів. Початкова версія EPUB із ЛР10 збережена окремо; для підсумкового перегляду використовуються пізніші перевірені версії.</p><h3>Висновок</h3><p>У ході роботи я провела технічний контроль вебпортфоліо та електронних видань, виправила помилки HTML і CSS, перевірила обидві моделі EPUB та оптимізувала графічні ресурси. Фінальні показники продуктивності відрізняються для Desktop і Mobile, тому їх потрібно оцінювати окремо.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

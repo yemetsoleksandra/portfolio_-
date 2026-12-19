@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №4 — Базове оформлення вебсторінки засобами CSS." name="description"/>
+<title>ЛР №4 — Базове оформлення вебсторінки засобами CSS | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №4</h1><p class="lab-subtitle">Базове оформлення вебсторінки засобами CSS</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-03.html">Попередня</a><a href="lab-05.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Навчитися підключати зовнішню таблицю стилів і застосовувати основні властивості CSS для оформлення вебпортфоліо.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Visual Studio Code; HTML-документ; CSS; веббраузер.</p><h3>Короткі теоретичні відомості</h3><p>CSS визначає кольори, шрифти, розміри, відступи, межі, фони та розташування елементів. Змінні CSS допомагають централізовано керувати кольоровою системою та відступами.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Створено або оновлено зовнішній файл css/style.css.</li><li>Визначено змінні кольорів, розмірів, радіусів і відступів.</li><li>Оформлено шапку, навігацію, головний блок, кнопки та картки.</li><li>Перевірено, що стилі підключаються до HTML-сторінки за відносним шляхом.</li></ol></section>
+<section class="lab-card"><h2>Моя виконана робота</h2><figure class="evidence"><img src="../assets/lab-evidence/lab-04.png" alt="Блок навичок і технологій"><figcaption>Фрагмент сторінки з переліком навичок і використаних цифрових інструментів.</figcaption></figure><p>У таблиці стилів я задала основну кольорову палітру портфоліо: кремовий фон #f6efe6, зелений акцент #355c3a, темно-зелений #28482e та світло-зелену поверхню #dce8cf. Також налаштувала ширину контейнера, відступи, фони, рамки й заокруглення блоків.</p><div class="source-actions"><a class="action" href="../source/lab-04/index.html">Відкрити вихідний файл</a> <a class="action secondary" href="../source/lab-04/css/style.css">Відкрити CSS</a></div></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>
+:root {
+    --bg: #f6efe6;
+    --text: #333333;
+    --text-muted: #555555;
+    --text-light: #777777;
+    --accent: #355c3a;
+    --accent-hover: #28482e;
+    --surface: #ffffff;
+    --surface-green: #dce8cf;
+
+    --spacing-xs: 10px;
+    --spacing-sm: 20px;
+    --spacing-md: 30px;
+    --spacing-lg: 40px;
+    --spacing-xl: 60px;
+    --spacing-section: 80px;
+
+    --container-width: 1200px;
+    --radius-sm: 8px;
+    --radius-md: 15px;
+    --radius-pill: 30px;
+    --transition: 0.3s ease;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--spacing-sm);
+}
+
+body {
+    margin: 0;
+      font-family:Dribbbl;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+a {
+    color: var(--accent);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+header {
+    padding: var(--spacing-md) 0 var(--spacing-sm);
+    background: var(--bg);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.logo {
+    margin: 0;
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+header p {
+    margin: 0;
+    color: var(--text-light);
+}
+
+
+nav {
+    padding: var(--spacing-xs) 0 25px;
+    background: var(--bg);
+}
+
+.navigation {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.navigation a {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--accent);
+    color: var(--surface);
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    transition: background var(--transition),
+                transform var(--transition);
+}
+
+.navigation a:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+
+main {
+    display: block;
+}
+
+.hero {
+    padding: 70px 0;
+}
+
+.hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-04</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Вебсторінка отримала узгоджене оформлення: кольорову палітру, типографіку, навігаційні кнопки та стилізовані секції.</p><h3>Висновок</h3><p>У ході лабораторної роботи я створила зовнішню таблицю стилів і застосувала базові властивості CSS до елементів портфоліо. Використання змінних спростило подальше коригування дизайну.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №1 — Організація вебпроєкту та створення стартової сторінки." name="description"/>
+<title>ЛР №1 — Організація вебпроєкту та створення стартової сторінки | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №1</h1><p class="lab-subtitle">Організація вебпроєкту та створення стартової сторінки</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="../labs.html">Попередня</a><a href="lab-02.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Сформувати базову структуру персонального вебпроєкту та створити стартову HTML-сторінку портфоліо.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Персональний комп’ютер; редактор коду Visual Studio Code; веббраузер; локальна папкова структура проєкту.</p><h3>Короткі теоретичні відомості</h3><p>Вебпроєкт складається з HTML-документа, таблиці стилів, ресурсів зображень і мультимедіа. Відносні шляхи дають змогу зберігати зв’язок між файлами після перенесення папки проєкту.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Створено папку проєкту та окремі каталоги css, images, js і media.</li><li>Підготовлено index.html з українською мовою документа, кодуванням UTF-8 і метатегом viewport.</li><li>Створено шапку, навігацію, головний блок і початкові секції портфоліо.</li><li>Підключено зовнішню таблицю стилів css/style.css та локальні графічні ресурси.</li></ol></section>
+<section class="lab-card"><h2>Моя виконана робота</h2><figure class="evidence"><img src="../assets/lab-evidence/lab-01.png" alt="Головна сторінка персонального портфоліо"><figcaption>Знімок головної сторінки портфоліо з вітальним блоком і фотографією авторки.</figcaption></figure><p>У першій версії мого портфоліо я створила основну папкову структуру проєкту, підготувала index.html, окрему таблицю стилів css/style.css і файл JavaScript. На стартовій сторінці розмістила шапку, навігацію, початкову інформацію про себе та переходи до основних розділів.</p><div class="source-actions"><a class="action" href="../source/lab-01/index.html">Відкрити вихідний файл</a> <a class="action secondary" href="../source/lab-01/css/style.css">Відкрити CSS</a></div></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;title&gt;Моє вебпортфоліо&lt;/title&gt;
+
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;header&gt;
+    &lt;div class="container header-inner"&gt;
+
+        &lt;h1 class="logo"&gt;
+            Втілення задумів ✦ мої роботи та проєкти&lt;span&gt;.&lt;/span&gt;
+        &lt;/h1&gt;
+
+        &lt;p&gt;
+            Моє навчальне вебпортфоліо
+        &lt;/p&gt;
+
+    &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;nav aria-label="Основна навігація"&gt;
+
+    &lt;div class="container navigation"&gt;
+
+        &lt;a href="#about"&gt;Про мене&lt;/a&gt;
+
+        &lt;a href="#skills"&gt;Навички&lt;/a&gt;
+
+        &lt;a href="#labs"&gt;Лабораторні роботи&lt;/a&gt;
+
+        &lt;a href="#contacts"&gt;Контакти&lt;/a&gt;
+
+    &lt;/div&gt;
+
+&lt;/nav&gt;
+
+
+&lt;main&gt;</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-01</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Початковий вебпроєкт зібрано з окремими файлами HTML, CSS, JavaScript та зображеннями; стартова сторінка відображає персональне портфоліо.</p><h3>Висновок</h3><p>Під час виконання роботи я створила основу персонального вебпортфоліо, організувала файли за призначенням і підключила таблицю стилів та графічні ресурси. Це дало змогу перейти до послідовного доповнення сайту в наступних лабораторних роботах.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

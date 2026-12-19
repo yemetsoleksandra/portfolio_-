@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №14 — Підсумкове персональне електронне портфоліо." name="description"/>
+<title>ЛР №14 — Підсумкове персональне електронне портфоліо | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №14</h1><p class="lab-subtitle">Підсумкове персональне електронне портфоліо</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-13.html">Попередня</a><a href="../labs.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Систематизувати результати лабораторних робіт №1–13, представити професійні компетентності й вибрані проєкти, інтегрувати електронне видання та підготувати підсумковий цифровий продукт.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Visual Studio Code; HTML5; CSS3; веббраузер; Calibre; Thorium Reader; EPUBCheck; Lighthouse; графічні ресурси та файли попередніх лабораторних.</p><h3>Короткі теоретичні відомості</h3><p>Підсумкове портфоліо об’єднує персональну інформацію, навички, проєкти, результати навчання, електронні видання й технічні засоби доступності. Якісний цифровий продукт має послідовну структуру, адаптивний інтерфейс, коректну навігацію та перевірені ресурси.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Взято за основу останню збережену версію персонального сайту з комплекту ЛР13.</li><li>Інтегровано портрет, опис авторки, навички, проєкти, фотоальбом і відеоматеріал.</li><li>Додано фінальні файли Reflowable та Fixed Layout EPUB.</li><li>Створено сторінку лабораторних робіт із 14 інтерактивними промінчиками; кожен промінчик відкриває відповідну роботу.</li><li>До сторінок лабораторних додано реальні фрагменти коду, скриншоти, вихідні файли та звіти.</li><li>Перевірено локальні посилання й цілісність EPUB; підготовлено README з інструкціями.</li></ol></section>
+<section class="lab-card"><h2>Моя виконана робота</h2><p>За основу підсумкового портфоліо я взяла останню збережену версію власного сайту та об’єднала її з матеріалами попередніх лабораторних. До комплекту входять профіль, навички, графічні й видавничі проєкти, фотоальбом, відео, Reflowable і Fixed Layout EPUB та карта з 14 переходами до окремих сторінок робіт.</p><div class="source-actions"><a class="action" href="../index.html">Відкрити вихідний файл</a> <a class="action secondary" href="../css/style.css">Відкрити CSS</a></div><p class="extra-links"><a class="file-link" href="../publications/oleksandra-yemets-portfolio-reflowable.epub">Reflowable EPUB</a> · <a class="file-link" href="../publications/oleksandra-yemets-portfolio-fixed.epub">Fixed Layout EPUB</a> · <a class="file-link" href="../labs.html">Карта 14 лабораторних робіт</a> · <a class="file-link" href="../materials/presentation-3-5-min.txt">План презентації на 3–5 хвилин</a> · <a class="file-link" href="../materials/Публікація_GitHub_Pages.txt">Інструкція з публікації HTTPS</a></p><figure class="evidence"><img alt="Добірка реальних графічних, пакувальних, вебдизайнерських і видавничих робіт" src="../images/portfolio-projects-overview.jpg"/><figcaption>Фактичний матеріал із наданого портфоліо або звіту.</figcaption></figure></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Творче та професійне портфоліо Олександри Ємець. Графічний дизайн, поліграфія, вебдизайн та електронні видання EPUB."&gt;
+    &lt;title&gt;Олександра Ємець — Портфоліо дизайну та видавничої справи&lt;/title&gt;
+    &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+    &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+    &lt;link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;amp;display=optional" rel="stylesheet"&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+    &lt;style&gt;
+        /* 1. Доступність вебпортфоліо */
+        .skip-link { position: absolute; top: -100px; left: 15px; padding: 12px 20px; background: #1F3A3D; color: #FFFFFF; font-weight: 700; border-radius: 5px; z-index: 9999; }
+        .skip-link:focus { top: 15px; }
+        a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visible, [tabindex]:focus-visible { outline: 3px solid #9E2A2B; outline-offset: 4px; box-shadow: 0 0 0 3px #FFFFFF; }
+        .main-nav a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; box-shadow: none; }
+        section[id] { scroll-margin-top: 120px; }
+        img { max-width: 100%; height: auto; }
+        /* 2. Мультимедійний контент */
+        .video-block video { display: block; width: 100%; max-width: 100%; height: auto; margin: 20px auto; border-radius: 10px; background: #000000; }
+        .video-description { margin-top: 20px; padding: 18px 22px; background: #F6F4EF; border: 1px solid #DCD6CC; border-left: 4px solid #1F3A3D; border-radius: 8px; color: #1C1B1A; }
+        .video-description summary { cursor: pointer; font-weight: 700; color: #1F3A3D; line-height: 1.6; }
+        .video-description p { margin-top: 15px; margin-bottom: 5px; line-height: 1.7; color: #1C1B1A; }
+        .video-download { display: inline-block; margin-top: 12px; color: #9E2A2B; font-weight: 600; text-decoration: underline; }
+        /* 3. Електронні видання EPUB */
+        .epub-layout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; margin-top: 30px; }
+        .epub-layout-card { padding: 30px; background: #F6F4EF; border: 1px solid #DCD6CC; border-radius: 12px; text-align: center; min-width: 0; }
+        .epub-layout-card img { display: block; width: 240px; max-width: 100%; height: auto; margin: 0 auto 25px; border-radius: 5px; box-shadow: 0 5px 15px rgba(0,0,0,.15); }
+        .epub-layout-card h3 { color: #1F3A3D; margin-bottom: 15px; }
+        .epub-layout-card p { margin-bottom: 12px; line-height: 1.7; color: #1C1B1A; }
+        .epub-layout-card .main-button { display: inline-block; margin-top: 15px; background: #9E2A2B; color: #FFFFFF; }
+        .epub-note { margin: 30px 0; padding: 20px; background: #F6F4EF; border-le</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-14</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Створено єдиний комплект портфоліо з головною сторінкою, фотоальбомом, двома фінальними EPUB, картою 14 лабораторних робіт і окремими сторінками практичних результатів. Публічне HTTPS-розміщення не виконувалося в межах цієї збірки; сайт підготовлено для локального запуску та подальшої публікації.</p><h3>Висновок</h3><p>Під час підсумкової роботи я об’єднала результати попередніх лабораторних у цілісне персональне електронне портфоліо. Воно демонструє мої навчальні та творчі роботи, навички роботи з графічними редакторами й вебтехнологіями, а також практичний досвід створення та перевірки електронних видань EPUB.</p></section>
+<section class="lab-card"><h2>Інтегровані лабораторні роботи №1–13</h2><p>Підсумковий сайт містить результати попередніх етапів. Для перегляду кожної практичної роботи відкрийте відповідну сторінку:</p><ul class="integrated-labs"><li><a href="lab-01.html">Лабораторна робота №1</a></li><li><a href="lab-02.html">Лабораторна робота №2</a></li><li><a href="lab-03.html">Лабораторна робота №3</a></li><li><a href="lab-04.html">Лабораторна робота №4</a></li><li><a href="lab-05.html">Лабораторна робота №5</a></li><li><a href="lab-06.html">Лабораторна робота №6</a></li><li><a href="lab-07.html">Лабораторна робота №7</a></li><li><a href="lab-08.html">Лабораторна робота №8</a></li><li><a href="lab-09.html">Лабораторна робота №9</a></li><li><a href="lab-10.html">Лабораторна робота №10</a></li><li><a href="lab-11.html">Лабораторна робота №11</a></li><li><a href="lab-12.html">Лабораторна робота №12</a></li><li><a href="lab-13.html">Лабораторна робота №13</a></li></ul></section><div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

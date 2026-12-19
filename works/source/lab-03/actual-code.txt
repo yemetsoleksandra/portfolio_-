@@ -1,0 +1,33 @@
+<a href="#about">Про мене</a>
+<a href="#skills">Навички</a>
+<a href="#labs">Лабораторні роботи</a>
+<a href="#contacts">Контакти</a>
+<a class="button" href="#labs">
+                    Мої роботи ↓
+                </a>
+
+<img src="images/1.jfif"
+                     alt="Портрет Олександри Ємець"
+                     width="500"
+                     height="650">
+<img src="images/3.jpg"
+                             alt="Приклад навчальної роботи з вебдизайну"
+                             width="300"
+                             height="200">
+<img src="images/2.jpg"
+                             alt="Приклад дизайну креативного паковання"
+                             width="200"
+                             height="200">
+<img src="images/4.png"
+                             alt="Приклад навчальної роботи з брендингу"
+                             width="200"
+                             height="200">
+
+<video controls width="600">
+
+                    <source src="media/ВС.mp4"
+                            type="video/mp4">
+
+                    Ваш браузер не підтримує відтворення відео.
+
+                </video>

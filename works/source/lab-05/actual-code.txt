@@ -1,0 +1,46 @@
+.container {
+    width: min(100% - 2rem, 1100px);
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+.card {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: .75rem;
+    margin: 1rem 0;
+    background: var(--surface);
+}
+
+.position-demo {
+    padding: 25px;
+}
+
+.demo-card {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: .75rem;
+    margin: 1rem 0;
+    background: var(--surface);
+    min-width: 0;
+}
+
+.absolute-area {
+    position: relative;
+    min-height: 150px;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    background: var(--green-surface);
+    overflow: hidden;
+}
+
+.absolute-label {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+}

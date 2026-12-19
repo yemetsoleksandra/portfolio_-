@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Моє вебпортфоліо</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="container header-inner">
+
+        <h1 class="logo">
+            Втілення задумів ✦ мої роботи та проєкти<span>.</span>
+        </h1>
+
+        <p>
+            Моє навчальне вебпортфоліо
+        </p>
+
+    </div>
+</header>
+
+<nav aria-label="Основна навігація">
+
+    <div class="container navigation">
+
+        <a href="#about">Про мене</a>
+
+        <a href="#skills">Навички</a>
+
+        <a href="#labs">Лабораторні роботи</a>
+
+        <a href="#contacts">Контакти</a>
+
+    </div>
+
+</nav>
+
+
+<main>

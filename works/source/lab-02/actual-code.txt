@@ -1,0 +1,26 @@
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-inner">
+            <h1 class="logo">
+                Втілення задумів ✦ мої роботи та проєкти<span>.</span>
+            </h1>
+
+            <p>Моє навчальне вебпортфоліо</p>
+        </div>
+    </header>
+
+
+    <!-- НАВІГАЦІЯ -->
+    <nav>
+        <div class="container navigation">
+            <a href="#about">Про мене</a>
+            <a href="#skills">Навички</a>
+            <a href="#labs">Мої роботи</a>
+            <a href="#contacts">Контакти</a>
+        </div>
+    </nav>
+
+
+    

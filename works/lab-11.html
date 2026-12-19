@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №11 — Reflowable Layout та Fixed Layout." name="description"/>
+<title>ЛР №11 — Reflowable Layout та Fixed Layout | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №11</h1><p class="lab-subtitle">Reflowable Layout та Fixed Layout</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-10.html">Попередня</a><a href="lab-12.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Навчитися створювати стійке Reflowable-компонування, перевіряти його при зміні параметрів читання та порівняти з принципом Fixed Layout.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Персональний комп’ютер; редактор коду; браузер; EPUB-редактор/reading system; Calibre; Thorium Reader.</p><h3>Короткі теоретичні відомості</h3><p>Reflowable автоматично перекомпоновує текст відповідно до розміру екрана та налаштувань читача. Fixed Layout зберігає задану композицію й розміри сторінки. Вибір моделі залежить від типу контенту та потреб читача.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Створено резервну копію EPUB із ЛР10 та перевірено файлову структуру.</li><li>У Calibre перевірено відображення при різному розмірі шрифту та ширині вікна.</li><li>У book.css налаштовано відносні одиниці, гнучку типографіку, обмеження ширини зображень і медіазапити.</li><li>У package.opf перевірено метадані компонування.</li><li>Створено демонстраційний Fixed Layout з розміром сторінки 900 × 1200 px.</li><li>Обидва видання перевірено в Calibre та Thorium Reader і порівняно за читабельністю та збереженням композиції.</li></ol></section>
+<section class="lab-card"><h2>Моя виконана робота</h2><p>У звіті №11 я зафіксувала перевірку EPUB при зміні розміру шрифту та ширини вікна, а також підготовку двох версій видання — Reflowable і Fixed Layout. У комплекті збережено обидва EPUB-файли, їхні вихідні структури та скриншоти перегляду в Calibre і Thorium Reader.</p><figure class="evidence"><img alt="Сторінка звіту ЛР11 зі скриншотами перевірки Reflowable Layout" src="../evidence/lab11-report-page-03.png"/><figcaption>Фактичний матеріал із наданого портфоліо або звіту.</figcaption></figure><div class="spread-gallery"><figure><img alt="Оновлення CSS і package.opf" src="../evidence/lab11-report-page-05.png"/><figcaption>Оновлення CSS і package.opf</figcaption></figure><figure><img alt="Підготовка Fixed Layout" src="../evidence/lab11-report-page-07.png"/><figcaption>Підготовка Fixed Layout</figcaption></figure><figure><img alt="Перевірка у Thorium Reader" src="../evidence/lab11-report-page-09.png"/><figcaption>Перевірка у Thorium Reader</figcaption></figure></div><div class="source-actions"><a class="action" href="../source/lab-11/index.html">Відкрити вихідний файл</a></div><p class="extra-links"><a class="file-link" href="../publications/oleksandra-yemets-portfolio-reflowable.epub">Завантажити Reflowable EPUB</a> · <a class="file-link" href="../publications/oleksandra-yemets-portfolio-fixed.epub">Завантажити Fixed Layout EPUB</a> · <a class="file-link" href="../materials/Звіт №11.pdf">Відкрити повний звіт №11</a> · <a class="file-link" href="../materials/Методичні_вказівки_ЛР11.pdf">Методичні вказівки</a></p></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+
+&lt;package xmlns="http://www.idpf.org/2007/opf"
+         version="3.0"
+         unique-identifier="BookId"
+         xml:lang="uk"&gt;
+
+    &lt;!-- 1. Метадані електронного видання --&gt;
+
+    &lt;metadata xmlns:dc="http://purl.org/dc/elements/1.1/"&gt;
+
+        &lt;dc:identifier id="BookId"&gt;
+            urn:uuid:55516bca-d8e7-4c7f-8c23-7029df880d89
+        &lt;/dc:identifier&gt;
+
+        &lt;dc:title&gt;Олександра Ємець — Моє цифрове портфоліо&lt;/dc:title&gt;
+
+        &lt;dc:language&gt;uk&lt;/dc:language&gt;
+
+        &lt;dc:creator id="creator"&gt;
+            Олександра Ємець
+        &lt;/dc:creator&gt;
+
+        &lt;dc:description&gt;
+            Електронне портфоліо творчих та навчальних
+            робіт із графічного дизайну, поліграфії,
+            дизайну паковання та веброзробки.
+            Видання оптимізовано для адаптивного
+            Reflowable-верстання.
+        &lt;/dc:description&gt;
+
+        &lt;dc:subject&gt;Графічний дизайн&lt;/dc:subject&gt;
+
+        &lt;dc:subject&gt;Видавництво та поліграфія&lt;/dc:subject&gt;
+
+        &lt;dc:subject&gt;Вебдизайн&lt;/dc:subject&gt;
+
+        &lt;dc:type&gt;Електронне портфоліо&lt;/dc:type&gt;
+
+        &lt;dc:date&gt;2026-12-17&lt;/dc:date&gt;
+
+        &lt;meta property="dcterms:modified"&gt;2026-12-17T12:00:00Z&lt;/meta&gt;
+
+
+        &lt;!-- 2. Параметри Reflowable Layout --&gt;
+
+        &lt;meta property="rendition:layout"&gt;reflowable&lt;/meta&gt;
+
+        &lt;meta property="rendition:orientation"&gt;auto&lt;/meta&gt;
+
+        &lt;meta property="rendition:spread"&gt;auto&lt;/meta&gt;
+
+
+        &lt;!-- 3. Метадані доступності --&gt;
+
+        &lt;meta property="schema:accessMode"&gt;textual&lt;/meta&gt;
+
+        &lt;meta property="schema:accessMode"&gt;visual&lt;/meta&gt;
+
+        &lt;meta property="schema:accessModeSufficient"&gt;textual,visual&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;alternativeText&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;structuralNavigation&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;tableOfContents&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;readingOrder&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;displayTransformability&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityHazard"&gt;none&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilitySummary"&gt;
+            Електронне видання містить інтерактивний зміст,
+            структуровані заголовки, текстові описи зображень
+            та підтримує зміну розміру шрифту.
+            Вміст автоматично перекомпоновується
+            відповідно до параметрів вікна читання.
+            Для повного сприйняття дизайнерських робіт
+   
+
+&lt;!-- Fixed Layout package document --&gt;
+
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+
+&lt;package xmlns="http://www.idpf.org/2007/opf"
+         version="3.0"
+         unique-identifier="BookId"
+         xml:lang="uk"&gt;
+
+    &lt;!-- 1. Метадані електронного видання --&gt;
+
+    &lt;metadata xmlns:dc="http://purl.org/dc/elements/1.1/"&gt;
+
+        &lt;dc:identifier id="BookId"&gt;urn:uuid:53e71b8a-c3d2-4f56-9a81-276cda54e913&lt;/dc:identifier&gt;
+
+        &lt;dc:title&gt;Олександра Ємець — Моє цифрове портфоліо (Fixed Layout)&lt;/dc:title&gt;
+
+        &lt;dc:language&gt;uk&lt;/dc:language&gt;
+
+        &lt;dc:creator&gt;Олександра Ємець&lt;/dc:creator&gt;
+
+        &lt;dc:description&gt;
+            Електронне портфоліо творчих та навчальних
+            робіт із графічного дизайну, поліграфії,
+            дизайну паковання та веброзробки.
+            Видання з фіксованим макетом сторінок
+            Fixed Layout.
+        &lt;/dc:description&gt;
+
+        &lt;dc:subject&gt;Графічний дизайн&lt;/dc:subject&gt;
+
+        &lt;dc:subject&gt;Видавництво та поліграфія&lt;/dc:subject&gt;
+
+        &lt;dc:subject&gt;Вебдизайн&lt;/dc:subject&gt;
+
+        &lt;dc:date&gt;2026-12-17&lt;/dc:date&gt;
+
+        &lt;meta property="dcterms:modified"&gt;2026-12-17T12:00:00Z&lt;/meta&gt;
+
+
+        &lt;!-- 2. Параметри Fixed Layout --&gt;
+
+        &lt;meta property="rendition:layout"&gt;pre-paginated&lt;/meta&gt;
+
+        &lt;meta property="rendition:orientation"&gt;portrait&lt;/meta&gt;
+
+        &lt;meta property="rendition:spread"&gt;none&lt;/meta&gt;
+
+
+        &lt;!-- 3. Метадані доступності --&gt;
+
+        &lt;meta property="schema:accessMode"&gt;textual&lt;/meta&gt;
+
+        &lt;meta property="schema:accessMode"&gt;visual&lt;/meta&gt;
+
+        &lt;meta property="schema:accessModeSufficient"&gt;textual,visual&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;alternativeText&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;structuralNavigation&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;tableOfContents&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityFeature"&gt;readingOrder&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilityHazard"&gt;none&lt;/meta&gt;
+
+        &lt;meta property="schema:accessibilitySummary"&gt;
+            Електронне видання містить інтерактивний
+            зміст, структуровані заголовки та
+            альтернативні текстові описи зображень.
+            Сторінки мають фіксований макет
+            розміром 900 на 1200 пікселів.
+            Автоматичне перекомпонування тексту
+            не передбачено. Для повного сприйняття
+            творчих робіт необхідний перегляд
+            ілюстрацій.
+        &lt;/meta&gt;
+
+    &lt;/metadata&gt;
+
+
+    &lt;!-- 4. Перелік ресур</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-11</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Підготовлено два типи електронного видання: адаптивний Reflowable і фіксований Fixed Layout. У звіті є скриншоти перевірки в Calibre та Thorium Reader.</p><h3>Висновок</h3><p>Під час виконання роботи я дослідила Reflowable Layout і Fixed Layout, перевірила поведінку тексту та зображень при зміні параметрів перегляду й створила обидва варіанти електронного портфоліо. Reflowable краще підходить для текстових видань, а Fixed Layout — для макетів, де важливо зберегти точну композицію.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

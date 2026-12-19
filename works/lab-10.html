@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Лабораторна робота №10 — Створення фрагмента електронного видання у форматі EPUB." name="description"/>
+<title>ЛР №10 — Створення фрагмента електронного видання у форматі EPUB | Олександра Ємець</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/><link href="../css/lab-pages.css" rel="stylesheet"/>
+</head><body>
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="lab-header"><div class="lab-shell"><p class="eyebrow">ВЕРСТАННЯ ЕЛЕКТРОННИХ ВИДАНЬ · ММ-21СП</p><h1>Лабораторна робота №10</h1><p class="lab-subtitle">Створення фрагмента електронного видання у форматі EPUB</p></div></header>
+<nav aria-label="Навігація сторінкою" class="lab-nav"><a href="../index.html">Головна</a><a href="../labs.html">Усі лабораторні</a><a href="lab-09.html">Попередня</a><a href="lab-11.html">Наступна</a></nav>
+<main class="lab-shell lab-main" id="main">
+<section class="lab-card"><h2>Мета роботи</h2><p>Створити EPUB-фрагмент на основі матеріалів персонального портфоліо та засвоїти базовий workflow XHTML/CSS/package/navigation.</p></section>
+<section class="lab-card"><h2>Необхідні засоби</h2><p>Персональний комп’ютер; редактор коду; браузер; EPUB-редактор або reading system.</p><h3>Короткі теоретичні відомості</h3><p>XHTML Content Documents мають бути коректними XML-документами. CSS задає оформлення; package.opf містить метадані, manifest і spine; nav.xhtml формує навігацію; обкладинка є окремим ресурсом видання.</p></section>
+<section class="lab-card"><h2>Хід виконання роботи</h2><ol class="steps"><li>Підготовлено папку epub-portfolio та структуру EPUB.</li><li>Створено титульну сторінку, розділ «Про мене» та розділ із проєктами.</li><li>Підготовлено XHTML-документи українською мовою й окрему таблицю стилів.</li><li>Створено навігаційний документ nav.xhtml та package.opf.</li><li>Додано обкладинку й зображення робіт, сформовано EPUB та перевірено його у reading system.</li><li>Додано електронне видання до вебпортфоліо.</li></ol></section>
+<section class="lab-card" id="epub-portfolio"><h2>Моя виконана робота</h2><p>На першому етапі я підготувала структуру EPUB 3 з обкладинкою, розділами «Про мене» та «Мої проєкти», навігацією, метаданими й CSS. Початковий ZIP містив SVG-заповнювачі для ілюстрацій; у подальшій версії я використала реальні зображення портфоліо та авторський постер «Моє цифрове портфоліо» з китами й фантазійними островами.</p><div class="source-actions"><a class="action" href="../source/lab-10/index.html">Відкрити вихідний файл</a></div><p class="extra-links"> · <a class="file-link" href="../epub-portfolio/OEBPS/package.opf">Переглянути package.opf</a> · <a class="file-link" href="../epub-portfolio/OEBPS/nav.xhtml">Переглянути nav.xhtml</a> ·  ·  ·  ·  ·  · </p><figure class="evidence"><img alt="Обкладинка електронного видання «Моє цифрове портфоліо»" src="../epub-portfolio/OEBPS/images/cover.jpg"/><figcaption>Фактичний матеріал із наданого портфоліо або звіту.</figcaption></figure></section>
+<section class="lab-card"><h2>Фрагмент фактичного коду / структури</h2><p>Нижче наведено фрагмент із файлів відповідної версії мого портфоліо або структури електронного видання.</p><details><summary>Показати фрагмент</summary><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:epub="http://www.idpf.org/2007/ops"
+      xml:lang="uk" lang="uk"&gt;
+&lt;head&gt;
+    &lt;title&gt;Про мене&lt;/title&gt;
+    &lt;link rel="stylesheet"
+          type="text/css"
+          href="../styles/book.css"/&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main epub:type="bodymatter"&gt;
+
+        &lt;p class="kicker"&gt;01 / ПРО АВТОРКУ&lt;/p&gt;
+
+        &lt;h1&gt;Про мене&lt;/h1&gt;
+
+        &lt;figure class="portrait"&gt;
+            &lt;img src="../images/portrait.jpg"
+                 alt="Фотографія Олександри Ємець"/&gt;
+            &lt;figcaption&gt;
+                Олександра Ємець
+            &lt;/figcaption&gt;
+        &lt;/figure&gt;
+
+        &lt;p&gt;
+            Мене звати Олександра. Я навчаюся
+            за спеціальністю «Видавництво та
+            поліграфія» та цікавлюся дизайном,
+            створенням візуального контенту
+            й веброзробкою.
+        &lt;/p&gt;
+
+        &lt;p&gt;
+            Під час навчання я працюю над
+            різними творчими проєктами,
+            створюю макети, експериментую
+            з кольорами та вдосконалюю
+            свої практичні навички.
+        &lt;/p&gt;
+
+        &lt;h2&gt;Мої професійні навички&lt;/h2&gt;
+
+        &lt;ul&gt;
+            &lt;li&gt;Adobe Illustrator&lt;/li&gt;
+            &lt;li&gt;Adobe Photoshop&lt;/li&gt;
+            &lt;li&gt;Adobe InDesign&lt;/li&gt;
+            &lt;li&gt;CorelDRAW&lt;/li&gt;
+            &lt;li&gt;Figma&lt;/li&gt;
+            &lt;li&gt;Canva&lt;/li&gt;
+            &lt;li&gt;HTML та CSS&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;h2&gt;Мої творчі інтереси&lt;/h2&gt;
+
+        &lt;p&gt;
+            Мені подобається працювати
+            з графікою, створювати афіші,
+            розробляти дизайн паковання,
+            оформлювати фотоальбоми
+            та створювати вебсторінки.
+        &lt;/p&gt;
+
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details><p class="source-note">Повний вихідний матеріал збережено в папці <code>source/lab-10</code> цього комплекту.</p></section>
+<section class="lab-card"><h2>Отриманий результат</h2><p>Створено власне електронне портфоліо EPUB на основі реальних матеріалів: портрету, дизайну паковання, вебдизайну й афіші.</p><h3>Висновок</h3><p>Під час виконання роботи я підготувала XHTML-структуру електронного портфоліо, таблицю стилів, обкладинку, навігацію та метадані. У наступних лабораторних роботах видання було додатково адаптовано й перевірено.</p></section>
+<div class="bottom-nav"><a href="../labs.html">← Повернутися до карти лабораторних</a><a href="../index.html">На головну сторінку →</a></div>
+</main><footer class="lab-footer"><p>Олександра Ємець · НУ «Львівська політехніка» · 2026</p></footer>
+</body></html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Створення EPUB-портфоліо — Олександра Ємець</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <span class="header-kicker">Лабораторна робота № 10</span>
+            <h1>Цифрове портфоліо <span class="accent-star" aria-hidden="true">✦</span> у форматі EPUB 3.0</h1>
+            <p class="subtitle">Проєктування, верстка, пакування та тестування електронної книги-портфоліо</p>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Головна навігація">
+        <div class="container nav-container">
+            <a href="index.html">← На головну</a>
+            <a href="#edition">1. Видання</a>
+            <a href="#process">2. Етапи розробки</a>
+            <a href="#screenshots">3. Тестування</a>
+            <a href="#structure">4. Структура EPUB</a>
+            <a href="#conclusions">5. Висновки</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="card" id="edition">
+            <div class="edition-grid">
+                <div>
+                    <h2>1. Концепція електронного портфоліо</h2>
+                    <p class="lead-quote">
+                        «Олександра Ємець — Портфоліо дизайну та видавничої справи»
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        Для виконання практичної роботи розроблено повноцінне електронне видання у форматі 
+                        <strong>EPUB 3.0</strong>, побудоване за принципом адаптивного потокового макета (Reflowable Layout). 
+                        Книга об'єднує дизайнерську обкладинку-афішу, візитівку авторки з переліком професійних навичок 
+                        та виставкову галерею з п'яти проєктів із графічного дизайну, паковання, веброзробки й поліграфічної верстки.
+                    </p>
+                    <div class="meta-pills">
+                        <span class="pill">Стандарт: EPUB 3.0</span>
+                        <span class="pill">Мова: українська (uk)</span>
+                        <span class="pill">Розділів: 4 (cover, nav, about, works)</span>
+                        <span class="pill">Ілюстрацій: 7</span>
+                    </div>
+                    <div class="action-group">
+                        <a href="publications/oleksandra-yemets-portfolio-reflowable.epub" download class="main-button">Завантажити портфоліо (EPUB)</a>
+                        <a href="index.html#works" class="btn-secondary">Переглянути вебверсію</a>
+                    </div>
+                </div>
+
+                <aside class="toc-box">
+                    <h3>Зміст створеного EPUB</h3>
+                    <ol>
+                        <li>Обкладинка — «Моє цифрове портфоліо» (<code>cover.xhtml</code>)</li>
+                        <li>Інтерактивний зміст видання (<code>nav.xhtml</code>)</li>
+                        <li>Про мене та професійні інструменти (<code>about.xhtml</code>)</li>
+                        <li>Галерея проєктів та робіт (<code>works.xhtml</code>)</li>
+                    </ol>
+                </aside>
+            </div>
+        </section>
+
+        <section class="card" id="process">
+            <h2>2. Технологічні етапи створення видання</h2>
+            <p>
+                Розробка електронної книги виконувалася послідовно відповідно до специфікації EPUB 3.0: 
+                від проєктування семантичної розмітки до валідації у програмі читання.
+            </p>
+
+            <div class="table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Етап роботи</th>
+                            <th>Виконані дії</th>
+                            <th>Результат</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Підготовка контенту та графіки</strong></td>
+                            <td>Відібрано 5 ключових робіт, портрет авторки та обкладинку-афішу; усі імена файлів уніфіковано латиницею без пробілів.</td>
+                            <td>5 графічних ресурсів (<code>cover.jpg</code>, <code>portrait.jpg</code>, <code>poster.png</code>, <code>packaging.jpg</code>, <code>webdesign.jpg</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Семантична верстка XHTML</strong></td>
+                            <td>Створено валідні XML/XHTML5 документи з атрибутом <code>lang="uk"</code>, семантичними тегами <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code> та <code>&lt;figure&gt;</code>.</td>
+                            <td>Файли <code>cover.xhtml</code>, <code>about.xhtml</code>, <code>works.xhtml</code> та навігаційний <code>nav.xhtml</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Оформлення стилів CSS</strong></td>
+                            <td>Розроблено таблицю стилів у журнальній естетиці арткаталогу з паспарту для ілюстрацій та забороною розриву підписів (<code>break-inside: avoid</code>).</td>
+                            <td>Єдиний файл стилів <code>book.css</code> для reflowable-верстки</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Метадані та пакування</strong></td>
+                            <td>Описано бібліографічні дані Dublin Core, реєстр ресурсів та порядок читання у Package Document; зібрано та перевірено книгу у Calibre.</td>
+                            <td>Фінальний контейнер <code>oleksandra-yemets-portfolio-reflowable.epub</code>, перевірений EPUBCheck 5.3.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="screenshots">
+            <h2>3. Тестування та виправлення помилок у Calibre</h2>
+            <p>
+                Після першого складання видання було протестовано у середовищі читання <strong>Calibre E-book Viewer</strong> 
+                та перевірено вбудованим валідатором (<strong>F7</strong>) у редакторі Calibre.
+            </p>
+
+            <div class="screenshots-grid">
+                <figure class="screenshot-card">
+                    <img src="images/cover.jpg" alt="Постер «Моє цифрове портфоліо» з китами та фантазійними островами, використаний як обкладинка EPUB">
+                    <figcaption class="screenshot-caption">
+                        <span class="screenshot-badge">COVER • cover.xhtml</span>
+                        <h3>Повноекранна обкладинка</h3>
+                        <p>Семантичний блок <code>epub:type="cover"</code> з пропорційним масштабуванням (<code>max-height: 98vh</code>) без обрізання країв.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="screenshot-card">
+                    <img src="images/calibre-before.png" alt="Перевірка перекомпонування тексту та зображень у Calibre">
+                    <figcaption class="screenshot-caption">
+                        <span class="screenshot-badge">ТЕСТУВАННЯ • Етап 1</span>
+                        <h3>Перевірка зміни ширини вікна та розміру шрифту</h3>
+                        <p>У звіті ЛР11 зафіксовано тестування перекомпонування тексту й графічних елементів у вузькому та широкому вікні Calibre.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="screenshot-card">
+                    <img src="images/calibre-after.png" alt="Сторінка звіту з повторною перевіркою EPUB у Calibre">
+                    <figcaption class="screenshot-caption">
+                        <span class="screenshot-badge">ФІНАЛ • Валідація F7</span>
+                        <h3>Повторна перевірка Reflowable EPUB</h3>
+                        <p>У звіті зафіксовано оновлену обкладинку та результат технічної перевірки Reflowable-видання у Calibre.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="card" id="structure">
+            <h2>4. Внутрішня структура створеного EPUB-контейнера</h2>
+            <p>
+                Пакет видання <code>oleksandra-yemets-portfolio-reflowable.epub</code> відповідає стандарту EPUB 3.0 та містить усі 
+                обов'язкові службові файли, стилі, сторінки та графічні ресурси:
+            </p>
+            <div class="structure-layout" style="grid-template-columns: 1fr;">
+                <div class="code-window" style="width: 100%;">
+                    <div class="code-window-bar">
+                        <span>Архітектура пакета oleksandra-yemets-portfolio-reflowable.epub</span>
+                        <span>EPUB 3.0</span>
+                    </div>
+                    <pre class="code-block">oleksandra-yemets-portfolio-reflowable.epub
+├── mimetype                          (application/epub+zip)
+├── META-INF/
+│   └── container.xml                 (вказівник на OEBPS/package.opf)
+└── OEBPS/
+    ├── package.opf                   (metadata, manifest, spine)
+    ├── nav.xhtml                     (Navigation Document зі змістом)
+    ├── styles/book.css               (таблиця стилів)
+    ├── text/
+    │   ├── cover.xhtml               (обкладинка видання)
+    │   ├── about.xhtml               (розділ «Про мене та навички»)
+    │   └── works.xhtml               (галерея проєктів)
+    └── images/
+        ├── cover.jpg
+        ├── portrait.jpg
+        ├── poster.png
+        ├── packaging.jpg
+        └── webdesign.jpg</pre>
+                </div>
+
+                <div class="demo-examples" style="margin-top: 0.5rem; grid-template-columns: 1fr;">
+                    <div class="demo-card">
+                        <h3>Package Document: metadata та spine (package.opf)</h3>
+                        <p style="max-width: none;">
+                            Секція <code>&lt;metadata&gt;</code> містить унікальний ідентифікатор, назву, мову <code>uk</code>, 
+                            авторство та дату модифікації <code>dcterms:modified</code>, а <code>&lt;spine&gt;</code> задає порядок гортання сторінок:
+                        </p>
+                        <pre class="code-block">&lt;metadata xmlns:dc="http://purl.org/dc/elements/1.1/"&gt;
+  &lt;dc:identifier id="BookId"&gt;urn:uuid:f47ac10b-58cc-4372-a567-0e02b2c3d479&lt;/dc:identifier&gt;
+  &lt;dc:title&gt;Олександра Ємець — Портфоліо дизайну та видавничої справи&lt;/dc:title&gt;
+  &lt;dc:language&gt;uk&lt;/dc:language&gt;
+  &lt;dc:creator id="creator"&gt;Олександра Ємець&lt;/dc:creator&gt;
+  &lt;meta property="dcterms:modified"&gt;2026-12-15T00:08:00Z&lt;/meta&gt;
+&lt;/metadata&gt;
+
+&lt;spine&gt;
+  &lt;itemref idref="cover"/&gt;
+  &lt;itemref idref="nav"/&gt;
+  &lt;itemref idref="about"/&gt;
+  &lt;itemref idref="works"/&gt;
+&lt;/spine&gt;</pre>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3>Navigation Document (nav.xhtml)</h3>
+                        <p style="max-width: none;">
+                            Навігаційний документ використовує семантичний атрибут <code>epub:type="toc"</code> для інтерактивного змісту 
+                            та прихований блок <code>epub:type="landmarks"</code> для швидкого переходу до початку читання:
+                        </p>
+                        <pre class="code-block">&lt;nav epub:type="toc" id="toc"&gt;
+  &lt;ol class="toc-list"&gt;
+    &lt;li&gt;&lt;a href="about.xhtml"&gt;Про мене та професійні інструменти&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="works.xhtml"&gt;Галерея проєктів та робіт&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="conclusions">
+            <h2>5. Висновки за результатами практичної роботи</h2>
+            <div class="flow-item">
+                <strong>1. Проєктування багатосторінкового EPUB-видання:</strong> На практиці засвоєно повний цикл створення електронної книги формату EPUB 3.0 — від організації структури робочого каталогу та підготовки семантичних XHTML-документів мовою <code>uk</code> до формування навігації <code>nav.xhtml</code>.
+            </div>
+            <div class="flow-item">
+                <strong>2. Особливості CSS для потокових видань:</strong> Виявлено, що для коректного відображення дизайнерських робіт у читалках важливо уникати жорстких табличних конструкцій (<code>display: table</code>), використовувати відносні одиниці вимірювання та властивість <code>break-inside: avoid</code> для збереження цілісності ілюстрації та підпису.
+            </div>
+            <div class="flow-item">
+                <strong>3. Валідація та інтеграція у вебпортфоліо:</strong> Перевірка фінального Reflowable-файлу у Calibre та EPUBCheck 5.3.0 підтвердила коректність контейнера; файл <code>oleksandra-yemets-portfolio-reflowable.epub</code> інтегровано у вебпортфоліо для завантаження та перегляду на різних пристроях.
+            </div>
+
+            <div class="back-btn-wrap">
+                <a href="index.html#works" class="main-button">Повернутися до портфоліо</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="caption">© 2026 Олександра Ємець • Портфоліо дизайну та видавничої справи</p>
+        </div>
+    </footer>
+
+</body>
+</html>

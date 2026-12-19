@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дослідження EPUB — Олександра Ємець</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <span class="header-kicker">Лабораторна робота № 9 </span>
+            <h1>Дослідження форматів <span class="accent-star" aria-hidden="true">✦</span> структура EPUB</h1>
+            <p class="subtitle">Порівняльний аналіз PDF, HTML та EPUB 3.0 на прикладі навчального видання</p>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Головна навігація">
+        <div class="container nav-container">
+            <a href="index.html">← На головну</a>
+            <a href="#edition">1. Видання</a>
+            <a href="#comparison">2. Порівняння</a>
+            <a href="#screenshots">3. Тестування</a>
+            <a href="#structure">4. Структура EPUB</a>
+            <a href="#conclusions">5. Висновки</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="card" id="edition">
+            <div class="edition-grid">
+                <div>
+                    <h2>1. Об'єкт дослідження у трьох форматах</h2>
+                    <p class="lead-quote">
+                        «Фотоальбоми: історія, цікаві факти та мистецтво верстки»
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        Для виконання практичної роботи підготовлено один і той самий україномовний контент у трьох форматах 
+                        цифрових публікацій (PDF, HTML та EPUB 3.0) без растрових обкладинок, оптимізований для 
+                        потокового читання (Reflowable Layout) та дослідження внутрішньої будови контейнера.
+                    </p>
+                    <div class="meta-pills">
+                        <span class="pill">Стандарт: EPUB 3.0</span>
+                        <span class="pill">Мова: українська (uk)</span>
+                        <span class="pill">PDF: 31.7 КБ</span>
+                        <span class="pill">HTML: 12.5 КБ</span>
+                        <span class="pill">EPUB / ZIP: 10.7 КБ</span>
+                    </div>
+                    <div class="action-group">
+                        <a href="publications/fotoalbomy_i_verstka.pdf" target="_blank" class="main-button">Переглянути PDF</a>
+                        <a href="publications/fotoalbomy_i_verstka.html" target="_blank" class="btn-secondary">Відкрити HTML</a>
+                        <a href="publications/fotoalbomy_i_verstka.epub" download class="btn-secondary">Завантажити EPUB</a>
+                        <a href="publications/fotoalbomy_i_verstka.zip" download class="btn-secondary">Копія ZIP-контейнера</a>
+                    </div>
+                </div>
+
+                <aside class="toc-box">
+                    <h3>Зміст дослідженої публікації</h3>
+                    <ol>
+                        <li>Історія та найцікавіші факти про фотоальбоми</li>
+                        <li>Модульна сітка, ритм і візуальна драматургія фотоальбому</li>
+                        <li>Конструктивні особливості друкованих та цифрових фотокниг</li>
+                        <li>Електронні фотоальбоми у форматах PDF, HTML та EPUB</li>
+                    </ol>
+                </aside>
+            </div>
+        </section>
+
+        <section class="card" id="comparison">
+            <h2>2. Порівняльна таблиця форматів PDF, HTML та EPUB</h2>
+            <p>
+                Порівняльний аналіз трьох форматів виконано за п'ятьма ключовими критеріями: тип компонування, 
+                адаптивність, організація навігації, підтримка мультимедіа та типові середовища читання.
+            </p>
+
+            <div class="table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Критерій порівняння</th>
+                            <th>PDF</th>
+                            <th>HTML</th>
+                            <th>EPUB 3.0</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Тип компонування</strong></td>
+                            <td>Фіксований макет (Fixed Layout) із жорсткою прив'язкою координат сторінки</td>
+                            <td>Адаптивний потік (Reflowable) на основі блокової та сіткової моделі CSS</td>
+                            <td>Адаптивний потік (Reflowable) або фіксований макет (Fixed Layout)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Адаптивність</strong></td>
+                            <td>Низька (на малих екранах потрібне ручне масштабування та прокрутка)</td>
+                            <td>Висока (гнучка перебудова сітки через CSS Grid / Flexbox та медіазапити)</td>
+                            <td>Висока (читач самостійно змінює кегль, гарнітуру, інтерліньяж і поля)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Навігація</strong></td>
+                            <td>Панель закладок (Bookmarks), мініатюри сторінок, внутрішні посилання</td>
+                            <td>Навігаційне меню, якірні переходи (<code>#id</code>), гіперпосилання</td>
+                            <td>Інтерактивний Navigation Document (<code>toc.xhtml</code>) та лінійний порядок (<code>spine</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Мультимедіа</strong></td>
+                            <td>Базова підтримка (обмежена можливостями переглядача)</td>
+                            <td>Повна підтримка HTML5-медіа (відео, аудіо, SVG, інтерактивний JS)</td>
+                            <td>Повна підтримка HTML5-медіа (<code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>, SVG) за специфікацією EPUB 3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Типові середовища читання</strong></td>
+                            <td>Adobe Acrobat Pro, Foxit Reader, вбудовані переглядачі браузерів</td>
+                            <td>Веббраузери (Google Chrome, Mozilla Firefox, Safari, Edge)</td>
+                            <td>Calibre E-book Viewer, Apple Books, Google Play Книги, Thorium Reader</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="card" id="screenshots">
+            <h2>3. Тестування видання у середовищах читання</h2>
+            <p>
+                Підготовлені файли протестовано у відповідних програмах читання для перевірки рендерингу 
+                типографіки, роботи навігації та збереження структури документа.
+            </p>
+
+            <div class="screenshots-grid">
+                <figure class="screenshot-card">
+                    <img src="images/pdf.png" alt="Перегляд файлу fotoalbomy_i_verstka.pdf у програмі Adobe Acrobat Pro">
+                    <figcaption class="screenshot-caption">
+                        <span class="screenshot-badge">PDF • 31.7 КБ</span>
+                        <h3>Adobe Acrobat Pro</h3>
+                        <p>Фіксований макет на 5 сторінок зі збереженням полів, розривів сторінок і друкарської ієрархії.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="screenshot-card">
+                    <img src="images/html.png" alt="Відображення вебверсії fotoalbomy_i_verstka.html у браузері Google Chrome">
+                    <figcaption class="screenshot-caption">
+                        <span class="screenshot-badge">HTML • 12.5 КБ</span>
+                        <h3>Google Chrome</h3>
+                        <p>Адаптивний потоковий рендеринг у браузері з активним змістом та якірними переходами між розділами.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="screenshot-card">
+                    <img src="images/calibri.png" alt="Перегляд електронної книги fotoalbomy_i_verstka.epub у програмі Calibre">
+                    <figcaption class="screenshot-caption">
+                        <span class="screenshot-badge">EPUB 3.0 • 10.7 КБ</span>
+                        <h3>Бібліотека та рідер Calibre</h3>
+                        <p>Автоматичне перекомпонування рядків (Reflowable), коректне зчитування метаданих і навігації.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="card" id="structure">
+            <h2>4. Внутрішня структура дослідженого EPUB-контейнера</h2>
+            <p>
+                Після створення копії файлу <code>fotoalbomy_i_verstka.epub</code> із розширенням <code>.zip</code> 
+                та розпакування архіву було досліджено всі обов'язкові службові файли, каталоги та контентні документи.
+            </p>
+            <div class="structure-layout" style="grid-template-columns: 1fr;">
+                <div class="code-window" style="width: 100%;">
+                    <div class="code-window-bar">
+                        <span>Схема структури дослідженого EPUB</span>
+                        <span>EPUB 3.0</span>
+                    </div>
+                    <pre class="code-block">fotoalbomy_i_verstka.epub (ZIP-контейнер)
+├── mimetype                          
+├── META-INF/
+│   └── container.xml                 
+└── OEBPS/
+    ├── content.opf                   
+    ├── toc.xhtml                     
+    ├── toc.ncx                       
+    ├── 0.css                         
+    ├── 1.css                         
+    ├── ch00-titul.xhtml              
+    ├── ch01-istoriia-fakty.xhtml     
+    ├── ch02-kompozytsiia-sitka.xhtml 
+    ├── ch03-konstruktsiia-papir.xhtml
+    ├── ch04-tsyfrovi-formaty.xhtml
+    └── ch05-vykhidni.xhtml
+                    </pre>
+           
+                </div>
+
+                <div class="demo-examples" style="margin-top: 0.5rem; grid-template-columns: 1fr;">
+                    <div class="demo-card">
+                        <h3>Файл mimetype та META-INF/container.xml</h3>
+                        <p style="max-width: none;">
+                            Файл <code>mimetype</code> містить рядок <code>application/epub+zip</code> і зберігається в архіві першим без стиснення. 
+                            Файл <code>META-INF/container.xml</code> визначає шлях до головного Package Document:
+                        </p>
+                        <pre class="code-block">&lt;rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/&gt;</pre>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3>Navigation та XHTML Content Documents</h3>
+                        <p style="max-width: none;">
+                            <strong>Navigation Document:</strong> <code>OEBPS/toc.xhtml</code> — містить інтерактивний зміст 
+                            <code>&lt;nav epub:type="toc"&gt;</code> та зареєстрований із властивістю <code>properties="nav"</code>.
+                        </p>
+                        <p style="max-width: none;">
+                            <strong>XHTML Content Documents:</strong> <code>ch01-istoriia-fakty.xhtml</code>, 
+                            <code>ch02-kompozytsiia-sitka.xhtml</code>, <code>ch03-konstruktsiia-papir.xhtml</code>, 
+                            <code>ch04-tsyfrovi-formaty.xhtml</code> (а також титульний <code>ch00-titul.xhtml</code> і вихідний <code>ch05-vykhidni.xhtml</code> документи).
+                        </p>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3>Package Document: metadata та spine</h3>
+                        <p style="max-width: none;">
+                            У файлі <code>OEBPS/content.opf</code> секція <code>&lt;metadata&gt;</code> описує бібліографічні дані 
+                            за стандартом Dublin Core, а <code>&lt;spine&gt;</code> задає лінійну послідовність читання:
+                        </p>
+                        <pre class="code-block">&lt;metadata xmlns:dc="http://purl.org/dc/elements/1.1/"&gt;
+  &lt;dc:title&gt;Фотоальбоми: історія, цікаві факти та мистецтво верстки&lt;/dc:title&gt;
+  &lt;dc:creator&gt;Ємець Олександра&lt;/dc:creator&gt;
+  &lt;dc:language&gt;uk&lt;/dc:language&gt;
+  &lt;dc:identifier id="id"&gt;urn:uuid:fotoalbomy-i-verstka-2026&lt;/dc:identifier&gt;
+&lt;/metadata&gt;
+
+&lt;spine toc="toc-ncx"&gt;
+  &lt;itemref idref="ch00"/&gt;
+  &lt;itemref idref="ch01"/&gt;
+  &lt;itemref idref="ch02"/&gt;
+  &lt;itemref idref="ch03"/&gt;
+  &lt;itemref idref="ch04"/&gt;
+  &lt;itemref idref="ch05"/&gt;
+&lt;/spine&gt;</pre>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3>Package Document: manifest</h3>
+                        <p style="max-width: none;">
+                            Секція <code>&lt;manifest&gt;</code> у <code>OEBPS/content.opf</code> містить повний реєстр усіх ресурсів 
+                            контейнера (навігації, таблиць стилів та XHTML-документів) із зазначенням їхніх MIME-типів:
+                        </p>
+                        <pre class="code-block">&lt;manifest&gt;
+  &lt;item id="nav" href="toc.xhtml" media-type="application/xhtml+xml" properties="nav"/&gt;
+  &lt;item id="toc-ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/&gt;
+  &lt;item id="style0" href="0.css" media-type="text/css"/&gt;
+  &lt;item id="style1" href="1.css" media-type="text/css"/&gt;
+  &lt;item id="ch00" href="ch00-titul.xhtml" media-type="application/xhtml+xml"/&gt;
+  &lt;item id="ch01" href="ch01-istoriia-fakty.xhtml" media-type="application/xhtml+xml"/&gt;
+  &lt;item id="ch02" href="ch02-kompozytsiia-sitka.xhtml" media-type="application/xhtml+xml"/&gt;
+  &lt;item id="ch03" href="ch03-konstruktsiia-papir.xhtml" media-type="application/xhtml+xml"/&gt;
+  &lt;item idref="ch04" href="ch04-tsyfrovi-formaty.xhtml" media-type="application/xhtml+xml"/&gt;
+  &lt;item id="ch05" href="ch05-vykhidni.xhtml" media-type="application/xhtml+xml"/&gt;
+&lt;/manifest&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="conclusions">
+            <h2>5. Короткі висновки за результатами дослідження</h2>
+            <div class="flow-item">
+                <strong>1. Вебстандарти в основі електронної книги:</strong> Формат EPUB 3.0 є стандартизованим ZIP-контейнером, у якому контент верстається засобами XHTML5 та CSS3, що забезпечує повну адаптивність тексту під будь-який екран.
+            </div>
+            <div class="flow-item">
+                <strong>2. Роль керуючих файлів контейнера:</strong> Коректне відкриття книги програмами читання (Calibre, Apple Books) залежить від суворого дотримання структури: нестисненого першого файлу <code>mimetype</code>, вказівника <code>META-INF/container.xml</code> та узгодженості секцій <code>metadata</code>, <code>manifest</code> і <code>spine</code> у <code>content.opf</code>.
+            </div>
+            <div class="flow-item">
+                <strong>3. Вибір формату під видавниче завдання:</strong> PDF оптимальний для фіксованої поліграфічної верстки та друку; HTML — для інтерактивних вебпублікацій; EPUB (10.7 КБ проти 31.7 КБ у PDF) — для комфортного мобільного читання електронних видань із компактним розміром файлу.
+            </div>
+
+            <div class="back-btn-wrap">
+                <a href="index.html#works" class="main-button">Повернутися до портфоліо</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="caption">© 2026 Олександра Ємець • Портфоліо дизайну та видавничої справи</p>
+        </div>
+    </footer>
+
+</body>
+</html>

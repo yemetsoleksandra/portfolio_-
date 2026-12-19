@@ -1,0 +1,823 @@
+/* ==========================================================================
+1. DESIGN TOKENS (ЗМІННІ ТИПОГРАФІКИ, КОЛЬОРІВ ТА ВІДСТУПІВ)
+   ========================================================================== */
+:root {
+    --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Адаптивна типографічна шкала з clamp() */
+    --fs-caption: 0.875rem;
+    --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+    --fs-h4: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+    --fs-h3: clamp(1.3rem, 1.15rem + 0.8vw, 1.625rem);
+    --fs-h2: clamp(1.65rem, 1.35rem + 1.5vw, 2.5rem);
+    --fs-h1: clamp(2rem, 1.5rem + 3vw, 3.75rem);
+
+    --lh-tight: 1.15;
+    --lh-heading: 1.25;
+    --lh-body: 1.65;
+
+    --color-bg: #FAF8F5;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F2EFE9;
+    --color-border: #DCD6CC;
+
+    --color-text-primary: #1C1B1A;
+    --color-text-secondary: #4D4944;
+
+    --color-primary: #1F3A3D;
+    --color-accent: #9E2A2B;
+    --color-accent-hover: #781D1E;
+    --color-visited: #5E3A6E;
+    --color-on-accent: #FFFFFF;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --container-max: 70rem; /* 1120px */
+    --measure: 65ch;
+}
+
+/* ==========================================================================
+2. БАЗОВІ НАЛАШТУВАННЯ ТА ЗАХИСТ ВІД ГОРИЗОНТАЛЬНОЇ ПРОКРУТКИ
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    overflow-x: clip;
+}
+
+img, video, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================================================================
+3. ТИПОГРАФІКА ТА ІЄРАРХІЯ
+   ========================================================================== */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-weight: 700;
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+}
+
+h2 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    letter-spacing: -0.015em;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-border);
+}
+
+h3 {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-heading);
+    margin-bottom: 0.65rem;
+}
+
+h4 {
+    font-size: var(--fs-h4);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    max-width: var(--measure);
+    margin-bottom: 1.1rem;
+    color: var(--color-text-primary);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 0.9rem + 0.6vw, 1.35rem);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.lead-quote {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    border-left: 3px solid var(--color-accent);
+    padding-left: 0.85rem;
+}
+
+.caption, small {
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+.accent-star {
+    color: var(--color-accent);
+}
+
+/* ==========================================================================
+4. СТАНИ ПОСИЛАНЬ ТА ІНТЕРАКТИВНИХ ЕЛЕМЕНТІВ
+   ========================================================================== */
+a {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+a:visited {
+    color: var(--color-visited);
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2.5px;
+}
+
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* ==========================================================================
+5. БАЗОВА МОБІЛЬНА ВЕРСТКА (320px — 767px, MOBILE-FIRST)
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.header {
+    padding: 2.25rem 0 1.75rem;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-kicker {
+    display: inline-block;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+}
+
+.main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-primary);
+    padding: 0.7rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.main-nav a,
+.main-nav a:visited {
+    color: var(--color-on-accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.4rem;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+    color: #F4D58D;
+    border-bottom-color: #F4D58D;
+}
+
+.main-nav a:focus-visible {
+    outline-color: #F4D58D;
+}
+
+main {
+    padding: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: 0 4px 20px rgba(28, 27, 26, 0.04);
+}
+
+/* Hero — на смартфоні 1 колонка, фото зверху */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.hero-image {
+    order: -1;
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.main-button,
+.main-button:visited {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.main-button:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+    transform: translateY(-2px);
+}
+
+.btn-secondary,
+.btn-secondary:visited {
+    display: inline-block;
+    width: 100%;
+    padding: 0.8rem 1.35rem;
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-accent);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.action-group .main-button {
+    margin-top: 0;
+}
+
+.back-btn-wrap {
+    margin-top: 2rem;
+}
+
+/* Навички */
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.skill-item {
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+}
+
+/* Роботи — на смартфоні 1 колонка */
+.works-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.work-card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.work-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(28, 27, 26, 0.08);
+}
+
+.work-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.work-card-content {
+    padding: 1.15rem;
+}
+
+.work-card-content p {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+}
+
+/* Галерея розворотів на сторінці album.html */
+.album-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.album-spread-card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.album-spread-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(28, 27, 26, 0.08);
+}
+
+.album-spread-card img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    background-color: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.video-block {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.video-block video {
+    width: 100%;
+    max-width: 720px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    margin-top: 0.75rem;
+}
+
+/* Фотоальбом (секція на головній) — 1 колонка на смартфоні */
+.demo-examples {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.demo-card {
+    background-color: var(--color-surface-alt);
+    padding: 1.15rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+}
+
+.flow-item {
+    padding: 0.7rem 0.9rem;
+    background-color: var(--color-surface);
+    border-left: 3px solid var(--color-primary);
+    margin-bottom: 0.65rem;
+    font-size: 0.95rem;
+}
+
+.absolute-area {
+    position: relative;
+    padding-bottom: 3.25rem;
+}
+
+.absolute-label,
+.absolute-label:visited {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    font-size: var(--fs-caption);
+    background-color: var(--color-primary);
+    color: var(--color-on-accent);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+}
+
+.absolute-label:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* ==========================================================================
+   СТИЛІ ДЛЯ СТОРІНКИ ДОСЛІДЖЕННЯ EPUB (epub.html)
+   ========================================================================== */
+.edition-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.pill {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+}
+
+.toc-box {
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1.5rem;
+}
+
+.toc-box h3 {
+    font-size: var(--fs-h4);
+    margin-bottom: 0.65rem;
+}
+
+.toc-box ol {
+    padding-left: 1.25rem;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+
+.toc-box li {
+    margin-bottom: 0.4rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+    border-bottom: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.comparison-table th:last-child,
+.comparison-table td:last-child {
+    border-right: none;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table th {
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.comparison-table tbody tr:hover {
+    background-color: var(--color-bg);
+}
+
+.screenshots-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.screenshot-card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.screenshot-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(28, 27, 26, 0.08);
+}
+
+.screenshot-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: top left;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface-alt);
+}
+
+.screenshot-caption {
+    padding: 1rem 1.15rem;
+}
+
+.screenshot-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    margin-bottom: 0.25rem;
+}
+
+.screenshot-caption h4 {
+    margin-bottom: 0.35rem;
+}
+
+.screenshot-caption p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.structure-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    align-items: start;
+}
+
+.code-window {
+    background-color: var(--color-primary);
+    color: var(--color-on-accent);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+}
+
+.code-window-bar {
+    background-color: var(--color-text-primary);
+    color: var(--color-surface-alt);
+    padding: 0.55rem 1rem;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.82rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-block {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.demo-card .code-block {
+    margin-top: 0.75rem;
+    border-radius: var(--radius-sm);
+}
+
+code {
+    background-color: var(--color-surface-alt);
+    color: var(--color-accent);
+    padding: 0.12rem 0.4rem;
+    border-radius: 4px;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.88em;
+}
+
+/* Контакти і футер */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    text-align: center;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+.footer .caption {
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+6. BREAKPOINT 1: ПЛАНШЕТ (min-width: 48rem / 768px)
+   ========================================================================== */
+@media (min-width: 48rem) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .header {
+        padding: 3.25rem 0 2.25rem;
+    }
+
+    .nav-container {
+        gap: 1.5rem;
+    }
+
+    .main-nav a,
+    .main-nav a:visited {
+        font-size: 0.95rem;
+    }
+
+    main {
+        padding: 2.25rem 0;
+        gap: 2.25rem;
+    }
+
+    .card {
+        padding: 2rem;
+    }
+
+    .hero {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2rem;
+    }
+
+    .hero-image {
+        order: 0;
+    }
+
+    .hero-image img {
+        max-height: 420px;
+    }
+
+    .main-button,
+    .main-button:visited,
+    .btn-secondary,
+    .btn-secondary:visited {
+        width: auto;
+    }
+
+    .works-grid,
+    .album-grid,
+    .demo-examples {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .edition-grid {
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 2rem;
+    }
+
+    .screenshots-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .structure-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1.5rem;
+    }
+
+    .contact-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+7. BREAKPOINT 2: DESKTOP (min-width: 64rem / 1024px)
+   ========================================================================== */
+@media (min-width: 64rem) {
+    .header {
+        padding: 4rem 0 2.5rem;
+    }
+
+    .card {
+        padding: 2.75rem;
+    }
+
+    .hero {
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 2.5rem;
+    }
+
+    .works-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .work-card img {
+        height: 230px;
+    }
+}
+
+/* ==========================================================================
+8. ДОСТУПНІСТЬ РУХУ (PREFERS-REDUCED-MOTION)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .main-button:hover,
+    .btn-secondary:hover,
+    .work-card:hover,
+    .album-spread-card:hover,
+    .screenshot-card:hover {
+        transform: none;
+    }
+}
+
+/* Підсумкова лабораторна робота №14 */
+.final-portfolio-entry { margin-top: 2rem; }
+.final-portfolio-entry .main-button { display: inline-block; margin-top: .5rem; }

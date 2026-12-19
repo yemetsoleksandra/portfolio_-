@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title desc">
+  <title id="title">Відкрита книжка</title>
+  <desc id="desc">Векторна іконка відкритої книжки у темно-зелених і бордових кольорах.</desc>
+  <path d="M24 12.5c-5.8-4.2-12-4.2-18-2.1v25.2c6-2.1 12.2-2.1 18 2.1 5.8-4.2 12-4.2 18-2.1V10.4c-6-2.1-12.2-2.1-18 2.1Z" fill="#fff" stroke="#1f3a3d" stroke-linejoin="round" stroke-width="2.4"/>
+  <path d="M24 12.5v25.2M10.5 17.2c4.1-.9 7.7-.3 10.5 1.2M10.5 23c4.1-.9 7.7-.3 10.5 1.2M37.5 17.2c-4.1-.9-7.7-.3-10.5 1.2M37.5 23c-4.1-.9-7.7-.3-10.5 1.2" fill="none" stroke="#9e2a2b" stroke-linecap="round" stroke-width="1.7"/>
+</svg>
